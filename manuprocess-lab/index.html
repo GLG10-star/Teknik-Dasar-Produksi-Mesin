@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ManuProcess Lab — Teknik Dasar Produksi Mesin (Fase E) | SMKN 1 UDANAWU</title>
+<link rel="stylesheet" href="css/style.css">
+<!--
+  Catatan: styling visual mesin (bingkai, gambar latar, HUD, quality-badge)
+  sudah lengkap di css/style.css (.canvas-wrapper, #machiningCanvas,
+  .hud-readout, .quality-badge). Kalau mau ganti gambar latar mesin,
+  ubah url() pada aturan #machiningCanvas di css/style.css — jangan
+  menambahkan <style> duplikat di sini karena akan tabrakan (cascade
+  conflict) dan menghilangkan overlay gelap yang dipakai supaya teks
+  HUD tetap terbaca di atas foto mesin.
+-->
+</head>
+<body>
+
+<header class="navbar">
+  <div>
+    <span class="logo-title">⚙️ MANUPROCESS LAB — SMKN 1 UDANAWU</span>
+    <span class="logo-sub">Teknik Dasar Produksi Manufaktur Mesin (Kode Materi: TMR_TMES_3)</span>
+  </div>
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btnNavHome" onclick="switchMainView('home')">🏠 Utama</button>
+    <button class="mode-btn" id="btnNavTheory" onclick="switchMainView('theory')">📚 Modul Teori & K3LH</button>
+    <button class="mode-btn" id="btnNavSim" onclick="switchMainView('sim')">🔬 Lab Maya (Simulasi Interaktif)</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SCENE 01: HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="hero-card">
+      <div class="hero-eyebrow">SMKN 1 UDANAWU · Laboratorium Maya · Fase E</div>
+      <h1>ManuProcess Lab: Teknik Dasar Produksi Mesin</h1>
+      <p style="color: var(--ink-mute); font-weight: 500;">Belajar proses manufaktur secara aman, terukur, dan interaktif — sebelum turun ke bengkel sungguhan.</p>
+
+      <div class="prompt-box">
+        ❓ Pertanyaan Pemantik:<br>
+        <em>“Mengapa benda kerja yang sama dapat berbeda mutu, ukuran, permukaan, atau kekuatan sambungannya saat prosesnya dipilih keliru?”</em>
+      </div>
+
+      <div class="nav-grid">
+        <button class="nav-card-btn" onclick="openTheoryTab('studi-kasus')">
+          <div>
+            <h3 style="color: var(--brand-amber);">1. STUDI KASUS</h3>
+            <p>Analisis kegagalan komponen Bracket penyangga (lubang bergeser 2mm, permukaan kasar, las retak).</p>
+          </div>
+        </button>
+
+        <button class="nav-card-btn" onclick="openTheoryTab('panduan-k3')">
+          <div>
+            <h3 style="color: var(--brand-teal-deep);">2. PANDUAN & K3LH</h3>
+            <p>Pelajari teknologi cutting/non-cutting, perkakas tangan/bertenaga, alat ukur presisi, & K3LH.</p>
+          </div>
+        </button>
+
+        <button class="nav-card-btn" style="border-color: var(--brand-teal);" onclick="switchMainView('sim')">
+          <div>
+            <h3 style="color: var(--brand-green);">3. MASUK LAB MAYA</h3>
+            <p>Jalankan simulasi 5-langkah interaktif pemesinan & pengelasan dengan kontrol live.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="info-strip">
+        <strong>🎯 Cakupan Materi Produksi :</strong>
+        <p>
+          Teknologi Cutting (Bubut, Frais, Bor, CNC) vs Non-Cutting (Pengecoran, 3D Print) • Alat Ukur (Vernier Caliper, Mikrometer, Dial Indicator) • Perkakas Tangan/Bertenaga • Pemesinan & Datum • Pengelasan SMAW • Inspeksi Visual & Laporan Digital.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 02: TEORI -->
+  <section id="screen-theory" class="screen">
+    <h2 style="color: var(--brand-teal-deep); margin-top: 0;">📚 Pusat Modul Teori & Panduan K3LH</h2>
+    <p style="color: var(--ink-mute); font-size: 0.9rem;">Pelajari konsep dasar teknologi manufaktur mesin sebelum mengendalikan simulasi mesin di Lab Maya.</p>
+
+    <div class="theory-grid">
+      <div class="theory-menu">
+        <button id="tab-btn-studi-kasus" class="active" onclick="switchTheoryTab('studi-kasus')">1. Studi Kasus Bracket</button>
+        <button id="tab-btn-panduan-k3" onclick="switchTheoryTab('panduan-k3')">2. K3LH & Standar APD</button>
+        <button id="tab-btn-cutting" onclick="switchTheoryTab('cutting')">3. Cutting vs Non-Cutting</button>
+        <button id="tab-btn-alat-ukur" onclick="switchTheoryTab('alat-ukur')">4. Alat Ukur & Kalibrasi Nol</button>
+        <button id="tab-btn-perkakas" onclick="switchTheoryTab('perkakas')">5. Perkakas Tangan & Bertenaga</button>
+        <button id="tab-btn-pemesinan" onclick="switchTheoryTab('pemesinan')">6. Pemesinan Dasar & Las SMAW</button>
+      </div>
+
+      <div class="theory-content" id="theory-body"></div>
+    </div>
+  </section>
+
+  <!-- SCENE 03: SIMULASI -->
+  <section id="screen-sim" class="screen">
+    <div class="sim-progress">
+      <div class="step-node active" id="node-1" onclick="jumpSimStep(1)">1. Kenali Proses & K3</div>
+      <div class="step-node" id="node-2" onclick="jumpSimStep(2)">2. Pilih Alat & Parameter</div>
+      <div class="step-node" id="node-3" onclick="jumpSimStep(3)">3. Ukur & Datum Benda</div>
+      <div class="step-node" id="node-4" onclick="jumpSimStep(4)">4. Eksekusi Mesin & Las</div>
+      <div class="step-node" id="node-5" onclick="jumpSimStep(5)">5. Inspeksi & Laporan</div>
+    </div>
+
+    <!-- Container Konten Dinamis untuk Langkah 1, 2, 3, dan 5 -->
+    <div id="sim-step-content"></div>
+
+    <!-- Container Viewport Lab Maya (Khusus Langkah 4 - Eksekusi Mesin & Las) -->
+    <div id="sim-engine-viewport" style="display: none;">
+      <div class="sim-container">
+        <div class="canvas-wrapper">
+          <span class="rivet bl"></span><span class="rivet br"></span>
+          <canvas id="machiningCanvas" width="600" height="350"></canvas>
+          <div class="hud-readout">
+            <span class="lbl">MODE:</span> <span id="hudMode" style="color: #5eead4;">PEMBUBUTAN</span><br>
+            <span class="lbl">STATUS:</span> <span id="hudStatus" style="color: #fbbf24;">STOPPED</span><br>
+            <span class="lbl" id="hudParamLabel">RPM/ARUS:</span> <span id="hudRpm">0</span> | <span class="lbl" id="hudMetricLabel">GERAM:</span> <span id="hudChips">0</span>
+          </div>
+          <div class="quality-badge" id="hudQuality">⏸ Belum ada proses</div>
+        </div>
+
+        <div class="control-panel">
+          <h3>🎛️ Kendali Live Mesin & Las</h3>
+
+          <div class="ctrl-group">
+            <label for="selectMode">Mode Operasi Bengkel:</label>
+            <select id="selectMode" onchange="changeOperationMode(this.value)">
+              <option value="lathe">Pemesinan Bubut (Turning)</option>
+              <option value="weld">Pengelasan Busur SMAW</option>
+              <option value="print3d">3D Printing (Additive / Non-Cutting)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label>Daya Utama Mesin / Inverter:</label>
+            <button id="btnTogglePower" class="btn btn-primary" onclick="togglePower()">⚡ Nyalakan Mesin</button>
+          </div>
+
+          <div class="ctrl-group" id="ctrlGroupRpm">
+            <label for="sliderRpm">Spindel (RPM): <span id="valRpm">800</span> RPM</label>
+            <input type="range" id="sliderRpm" min="200" max="2000" value="800" oninput="updateControls()">
+          </div>
+
+          <div class="ctrl-group" id="ctrlGroupAmp" style="display:none;">
+            <label for="sliderAmp">Arus Las (Ampere): <span id="valAmp">80</span> A</label>
+            <input type="range" id="sliderAmp" min="40" max="160" value="80" oninput="updateControls()">
+          </div>
+
+          <div class="ctrl-group" id="ctrlGroupTemp" style="display:none;">
+            <label for="sliderTemp">Suhu Nozzle Extruder (°C): <span id="valTemp">210</span> °C</label>
+            <input type="range" id="sliderTemp" min="170" max="260" value="210" oninput="updateControls()">
+          </div>
+
+          <div class="ctrl-group">
+            <label id="lblFeed" for="sliderFeed">Posisi Pahat (dari ujung kanan): <span id="valFeed">0</span> mm</label>
+            <input type="range" id="sliderFeed" min="0" max="150" value="0" oninput="updateControls()">
+          </div>
+
+          <div class="ctrl-group">
+            <label>Audio & Efek Suara Engine:</label>
+            <button class="btn btn-warning" onclick="toggleMute()" id="btnMute">🔊 Suara: AKTIF</button>
+          </div>
+
+          <div class="ctrl-group">
+            <button class="btn btn-ghost" onclick="resetEngineVisual()">🔄 Reset Tampilan Simulasi</button>
+          </div>
+
+          <button class="btn btn-primary" style="margin-top: 4px;" onclick="jumpSimStep(5)">Lanjut ke Inspeksi ➔</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  ManuProcess Lab © 2026 — SMKN 1 UDANAWU (Single Page Application Pembelajaran V-Lab Teknik Mesin)<br>
+  <em>Aksesibilitas Standar Industri Manufaktur • Rasio 16:9</em>
+</footer>
+
+<script src="js/state.js"></script>
+<script src="js/theoryData.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/canvasEngine.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
